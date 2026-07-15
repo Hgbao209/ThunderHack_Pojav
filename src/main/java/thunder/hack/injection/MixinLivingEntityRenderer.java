@@ -150,6 +150,8 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
     public void onRenderPost(T livingEntity, float f, float g, MatrixStack matrixStack, VertexConsumerProvider vertexConsumerProvider, int i, CallbackInfo ci) {
         if (Module.fullNullCheck()) return;
         postRender(livingEntity);
+        if (ModuleManager.hat.isEnabled())
+            ModuleManager.hat.renderHat(matrixStack, livingEntity);
     }
 
     @ModifyArgs(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/entity/model/EntityModel;render(Lnet/minecraft/client/util/math/MatrixStack;Lnet/minecraft/client/render/VertexConsumer;III)V"))

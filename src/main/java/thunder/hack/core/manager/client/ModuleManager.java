@@ -11,6 +11,7 @@ import thunder.hack.features.hud.HudElement;
 import thunder.hack.features.hud.impl.*;
 import thunder.hack.features.modules.Module;
 import thunder.hack.features.modules.client.*;
+
 import thunder.hack.features.modules.combat.*;
 import thunder.hack.features.modules.misc.*;
 import thunder.hack.features.modules.movement.Timer;
@@ -64,6 +65,7 @@ public class ModuleManager implements IManager {
     public static EntityControl entityControl = new EntityControl();
     public static ElytraReplace elytraReplace = new ElytraReplace();
     public static ChorusExploit chorusExploit = new ChorusExploit();
+    public static MaceSwap maceSwap = new MaceSwap();
     public static MoreKnockback moreKnockback = new MoreKnockback();
     public static AntiServerAdd antiServerAdd = new AntiServerAdd();
     public static AntiLegitMiss antiLegitMiss = new AntiLegitMiss();
@@ -196,6 +198,8 @@ public class ModuleManager implements IManager {
     public static SafeWalk safeWalk = new SafeWalk();
     public static Windows windows = new Windows();
     public static Breaker breaker = new Breaker();
+    public static AutoCart autoCart = new AutoCart();
+    public static PearlOwner pearlOwner = new PearlOwner();
     public static AutoEat autoEat = new AutoEat();
     public static AntiAFK antiAFK = new AntiAFK();
     public static SoundFX soundFX = new SoundFX();
@@ -259,7 +263,7 @@ public class ModuleManager implements IManager {
     public static Aura aura = new Aura();
     public static FOV fov = new FOV();
     public static ESP esp = new ESP();
-    public static RPC rpc = new RPC();
+    public static Hat hat = new Hat();
 
     public ModuleManager() {
         for (Field field : getClass().getDeclaredFields()) {
@@ -321,7 +325,6 @@ public class ModuleManager implements IManager {
 
         if (ConfigManager.firstLaunch) {
             ModuleManager.notifications.enable();
-            rpc.enable();
             soundFX.enable();
         }
     }
