@@ -49,6 +49,10 @@ public class MixinPlayerListEntry {
         loadedCapeTexture = true;
 
         Util.getMainWorkerExecutor().execute(() -> {
+            if (OptifineCapes.loadLocalCape(profile, id -> customCapeTexture = id)) {
+                return;
+            }
+
             try {
                 URL capesList = new URL("https://raw.githubusercontent.com/Pan4ur/THRecodeUtil/main/capes/capeBase.txt");
                 BufferedReader in = new BufferedReader(new InputStreamReader(capesList.openStream()));

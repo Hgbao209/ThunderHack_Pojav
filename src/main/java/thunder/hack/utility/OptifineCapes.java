@@ -5,7 +5,10 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.texture.NativeImage;
 import net.minecraft.client.texture.NativeImageBackedTexture;
 import net.minecraft.util.Identifier;
+import thunder.hack.core.manager.client.ConfigManager;
 
+import java.io.File;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
@@ -18,6 +21,29 @@ public final class OptifineCapes {
 
     public interface ReturnCapeTexture {
         void response(Identifier id);
+    }
+
+    public static boolean loadLocalCape(GameProfile player, ReturnCapeTexture response) {
+        try {
+            File capeDir = new File(ConfigManager.MISC_FOLDER, "capes");
+            if (!capeDir.exists()) {
+                capeDir.mkdirs();
+            }
+            File capeFile = new File(capeDir, player.getName() + ".png");
+            if (capeFile.exists() && capeFile.isFile()) {
+                try (FileInputStream fis = new FileInputStream(capeFile)) {
+                    NativeImageBackedTexture nIBT = getCapeFromStream(fis);
+                    if (nIBT != null) {
+                        String uuid = player.getId().toString();
+                        Identifier capeTexture = MinecraftClient.getInstance().getTextureManager().registerDynamicTexture("th-local-cape-" + uuid, nIBT);
+                        response.response(capeTexture);
+                        return true;
+                    }
+                }
+            }
+        } catch (Exception ignored) {
+        }
+        return false;
     }
 
     public static void loadPlayerCape(GameProfile player, ReturnCapeTexture response) {
